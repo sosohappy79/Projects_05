@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="soyoung의 웹 개발 포트폴리오. HTML, CSS, JavaScript 프로젝트와 기술을 소개합니다.">
+  <title>soyoung | Portfolio</title>
+
+  <!-- 허용된 외부 리소스: Google Fonts, Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- 외부 스타일시트 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- defer 속성으로 JavaScript 연결 -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== Header & Nav ========== -->
+  <header class="header" id="header">
+    <nav class="nav" aria-label="메인 내비게이션">
+      <a href="#hero" class="nav__logo">soyoung</a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#hero" class="nav__link">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== Hero ========== -->
+    <section class="hero fade-in" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__greeting">Codyssey 2026~2028</p>
+        <h1 class="hero__title" id="hero-title">
+         My <span class="hero__name">Portfolio</span>
+        </h1>
+        <!-- 타이핑 효과 출력 영역 (보너스) -->
+        <p class="hero__typing">
+          <span id="typing-text" aria-live="polite"></span><span class="typing-cursor" aria-hidden="true">|</span>
+        </p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--outline">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section class="section about fade-in" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title">About Me</h2>
+        <div class="about__content">
+          <figure class="about__figure">
+            <img src="images/about.png" alt="About Me 이미지" class="about__image">
+          </figure>
+          <article class="about__text">
+            <h3 class="about__subtitle">기술을 직접 실습하며 성장하는 개발 학습자</h3>
+            <p>Codyssey 과제를 통해 개발 환경 구성부터 Python 프로그래밍과 알고리즘 구현까지 단계적으로 학습하고 있습니다. 명령어와 도구를 직접 실행하고 결과를 검증하며 동작 원리를 이해하는 데 집중합니다.</p>
+            <p>Linux CLI와 Docker를 활용해 재현 가능한 개발 워크스테이션을 구성하고, Python 객체지향 프로그래밍과 JSON 파일 입출력을 적용한 퀴즈 게임을 구현했습니다. 또한 MAC 연산을 이용한 Mini NPU Simulator를 제작하며 데이터 검증과 성능 분석을 실습했습니다.</p>
+            <p>앞으로도 학습 과정과 검증 결과를 꼼꼼히 기록하고, 문제를 스스로 분석해 해결할 수 있는 개발자로 성장하겠습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Skills ========== -->
+    <section class="section skills fade-in" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title" id="skills-title">Skills</h2>
+        <ul class="skills__list">
+          <li class="skills__item">
+            <article class="skill-card">
+              <i class="fa-brands fa-html5 skill-card__icon" aria-hidden="true"></i>
+              <h3 class="skill-card__name">HTML5</h3>
+              <p class="skill-card__desc">시맨틱 마크업, 웹 접근성</p>
+            </article>
+          </li>
+          <li class="skills__item">
+            <article class="skill-card">
+              <i class="fa-brands fa-css3-alt skill-card__icon" aria-hidden="true"></i>
+              <h3 class="skill-card__name">CSS3</h3>
+              <p class="skill-card__desc">Flexbox, Grid, 반응형 디자인</p>
+            </article>
+          </li>
+          <li class="skills__item">
+            <article class="skill-card">
+              <i class="fa-brands fa-js skill-card__icon" aria-hidden="true"></i>
+              <h3 class="skill-card__name">JavaScript</h3>
+              <p class="skill-card__desc">DOM 조작, 이벤트, 비동기 처리</p>
+            </article>
+          </li>
+          <li class="skills__item">
+            <article class="skill-card">
+              <i class="fa-brands fa-git-alt skill-card__icon" aria-hidden="true"></i>
+              <h3 class="skill-card__name">Git &amp; GitHub</h3>
+              <p class="skill-card__desc">버전 관리, GitHub Pages 배포</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== Projects (GitHub API) ========== -->
+    <section class="section projects fade-in" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title" id="projects-title">Projects</h2>
+
+        <!-- 언어별 필터 버튼 (보너스) - 버튼은 JS에서 언어 목록 기반으로 동적 생성 -->
+        <div class="filter" id="project-filter" role="group" aria-label="프로젝트 언어별 필터">
+          <button type="button" class="filter__btn active" data-language="All">All</button>
+        </div>
+
+        <!-- 상태 1: 로딩 -->
+        <div class="state state--loading" id="projects-loading" role="status" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>로딩 중...</p>
+        </div>
+
+        <!-- 상태 2: 에러 -->
+        <div class="state state--error" id="projects-error" role="alert" hidden>
+          <p id="projects-error-message">프로젝트를 불러올 수 없습니다.</p>
+          <button type="button" class="btn btn--primary" id="retry-btn">다시 시도</button>
+        </div>
+
+        <!-- 상태 3: 빈 데이터 -->
+        <div class="state state--empty" id="projects-empty" hidden>
+          <p>표시할 프로젝트가 없습니다.</p>
+        </div>
+
+        <!-- 상태 4: 성공 - 카드 목록 (Grid) -->
+        <div class="projects__grid" id="projects-grid" aria-live="polite">
+          <!-- JS가 map()으로 생성한 카드가 삽입되는 영역
+          <article class="project-card">
+            <h3 class="project-card__title">repo-name</h3>
+            <p class="project-card__desc">설명</p>
+            <ul class="project-card__meta">
+              <li>Language</li>
+              <li>Stars</li>
+            </ul>
+            <a href="#" class="project-card__link" target="_blank" rel="noopener noreferrer">GitHub 보기</a>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section class="section contact fade-in" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+
+        <!-- 보너스: Formspree 연동 시 action에 본인 엔드포인트 입력 (JS에서 fetch 전송) -->
+        <form class="contact__form" id="contact-form" action="https://formspree.io/f/meakovbb" method="POST" novalidate>
+
+          <div class="form__group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" autocomplete="name" required>
+            <p class="form__error" id="name-error" role="alert"></p>
+          </div>
+
+          <div class="form__group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email" required>
+            <p class="form__error" id="email-error" role="alert"></p>
+          </div>
+
+          <div class="form__group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 입력하세요" required></textarea>
+            <p class="form__error" id="message-error" role="alert"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary" id="submit-btn">Send</button>
+
+          <!-- 전송 성공/실패 피드백 -->
+          <p class="form__feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2026. <img src="images/profile.png" alt="soyoung 프로필 아이콘" class="footer__avatar" width="28" height="28"> soyoung. All rights reserved.</p>
+      <ul class="footer__social">
+        <li>
+          <a href="https://github.com/sosohappy79" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        </li>
+        <li>
+          <a href="mailto:sosohappy79@gmail.com" aria-label="이메일 보내기">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 스크롤 탑 버튼 -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="페이지 맨 위로 이동" hidden>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+</body>
+</html>

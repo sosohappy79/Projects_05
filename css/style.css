@@ -1,0 +1,981 @@
+/* ==========================================================================
+   Portfolio style.css  —  Illustration × Editorial theme
+   - 컬러: 일러스트의 코발트 블루 / 레드 / 크림 (다크 모드는 #0f0f0e 베이스)
+   - 폰트: Noto Sans KR(본문) + Space Grotesk(제목) + IBM Plex Mono(라벨)
+   - 모바일 퍼스트 / 브레이크포인트 768px(태블릿), 1024px(데스크톱)
+   - 외부 라이브러리 없음, 인라인 스타일 없음
+   ========================================================================== */
+
+/* 웹 폰트 (Google Fonts 허용) */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap");
+
+/* ---------- 1. CSS 변수 ---------- */
+:root {
+  /* 색상 (라이트: 크림 종이 + 코발트 잉크) */
+  --paper: #f4f1ea;
+  --surface: #fbf9f4;
+  --ink: #101a3d;
+  --muted: #5b6385;
+  --line: rgba(16, 26, 61, 0.16);
+  --blue: #0b35c4;
+  --on-blue: #f4f1ea;
+  --red: #f42a2e;
+  --red-text: #c9101c;
+  --red-soft: rgba(244, 42, 46, 0.2);
+  --disc: #dfe5fb;
+  --shadow-color: #0b35c4;
+  --header-scrolled: rgba(251, 249, 244, 0.8);
+  --footer-bg: #0f0f0e;
+  --footer-text: #f1ede4;
+
+  /* 그림자 (일러스트 선화 느낌의 하드 섀도) */
+  --shadow-card: 4px 4px 0 var(--shadow-color);
+  --shadow-card-hover: 7px 7px 0 var(--red);
+
+  /* 폰트 */
+  --font-base: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans KR", ui-monospace, monospace;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 2rem;
+  --fs-hero: clamp(2.4rem, 9vw, 3.4rem);
+
+  /* 간격 */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  /* 기타 */
+  --radius: 16px;
+  --radius-pill: 999px;
+  --header-height: 68px;
+  --container: 1120px;
+  --transition: 0.25s ease;
+}
+
+[data-theme="dark"] {
+  --paper: #0f0f0e;
+  --surface: #181816;
+  --ink: #f1ede4;
+  --muted: #a8a396;
+  --line: rgba(241, 237, 228, 0.16);
+  --blue: #7b95ff;
+  --on-blue: #0f0f0e;
+  --red: #ff5a5f;
+  --red-text: #ff7a7e;
+  --red-soft: rgba(255, 90, 95, 0.24);
+  --disc: #1c2350;
+  --shadow-color: rgba(123, 149, 255, 0.55);
+  --header-scrolled: rgba(15, 15, 14, 0.88);
+  --footer-bg: #080807;
+  --footer-text: #f1ede4;
+}
+
+/* ---------- 2. 리셋 / 기본 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--fs-base);
+  line-height: 1.75;
+  color: var(--ink);
+  background-color: var(--paper);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+main {
+  counter-reset: section;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, p, figure {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(calc(100% - 2rem), var(--container));
+  margin-inline: auto;
+}
+
+/* ---------- 3. 공통 섹션 (에디토리얼 번호 라벨) ---------- */
+.section {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+/* 01 — / 02 — ... 섹션 번호 (CSS counter) */
+.section__title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  counter-increment: section;
+}
+
+.section__title::before {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--red-text);
+  content: counter(section, decimal-leading-zero) " —";
+}
+
+/* ---------- 4. 버튼 ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition: transform var(--transition), background-color var(--transition),
+    color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 0 var(--red);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn--primary {
+  background-color: var(--blue);
+  color: var(--on-blue);
+}
+
+.btn--primary:hover {
+  border-color: var(--red);
+  background-color: var(--red);
+  color: #ffffff;
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--blue);
+}
+
+.btn--outline:hover {
+  background-color: var(--disc);
+  border-color: var(--disc);
+  color: var(--blue);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- 5. Header & Nav (Flexbox) ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--transition), border-color var(--transition),
+    backdrop-filter var(--transition);
+}
+
+/* 스크롤 60px 이상: main.js가 .scrolled 추가 */
+.header.scrolled {
+  background-color: var(--header-scrolled);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 로고 왼쪽, 메뉴·버튼 오른쪽 */
+  width: min(calc(100% - 2rem), var(--container));
+  height: var(--header-height);
+  margin-inline: auto;
+}
+
+.nav__logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+
+.nav__logo::after {
+  color: var(--red);
+  content: ".";
+}
+
+/* 모바일: 메뉴 숨김 → .active일 때 드롭다운 */
+.nav__menu {
+  position: absolute;
+  top: var(--header-height);
+  right: 0;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--space-2) 1rem var(--space-3);
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__menu.active {
+  display: flex;
+}
+
+.nav__link {
+  display: block;
+  padding: 0.6rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  text-transform: lowercase;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.nav__link:hover {
+  color: var(--blue);
+  text-decoration-color: var(--red);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.theme-toggle {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--blue);
+  transition: transform var(--transition), background-color var(--transition),
+    color var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: rotate(18deg);
+  background-color: var(--blue);
+  color: var(--on-blue);
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 9px;
+  border: none;
+  background: transparent;
+}
+
+.hamburger__bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--ink);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.hamburger.active .hamburger__bar:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active .hamburger__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .hamburger__bar:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: min(780px, 100svh);
+  padding-top: var(--header-height);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+}
+
+/* 일러스트: 모바일에서는 텍스트 위에 배치 */
+.hero__inner::after {
+  order: -1;
+  width: min(280px, 72%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  background-image: url("../images/hero.png"),
+    radial-gradient(circle at 50% 52%, var(--disc) 0 60%, transparent 60.5%);
+  background-position: center, center;
+  background-repeat: no-repeat;
+  background-size: contain, 100% 100%;
+  content: "";
+}
+
+.hero__greeting {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--red-text);
+}
+
+.hero__greeting::before {
+  margin-right: 0.5rem;
+  content: "●";
+  font-size: 0.7em;
+  vertical-align: 0.15em;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.hero__name {
+  padding-inline: 0.1em;
+  background: linear-gradient(transparent 62%, var(--red-soft) 62%);
+  color: var(--blue);
+}
+
+.hero__typing {
+  min-height: 3.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  color: var(--muted);
+}
+
+.typing-cursor {
+  margin-left: 2px;
+  color: var(--red);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* ---------- 7. About ---------- */
+.about__content {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.about__image {
+  width: min(300px, 75vw);
+  aspect-ratio: 0 / 3;
+  object-fit: contain;
+}
+
+/* 다크 모드: 어두운 배경에서 일러스트가 묻히지 않도록 은은한 원형 배경 */
+[data-theme="dark"] .about__image {
+  background: radial-gradient(circle at 50% 55%, var(--disc) 0 56%, transparent 56.5%);
+}
+
+.about__text {
+  max-width: 64ch;
+}
+
+.about__subtitle {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.about__text p + p {
+  margin-top: var(--space-2);
+}
+
+.about__text p {
+  color: var(--muted);
+}
+
+/* ---------- 8. Skills ---------- */
+.skills__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.skill-card {
+  height: 100%;
+  padding: var(--space-3);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.skill-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.skill-card__icon {
+  margin-bottom: var(--space-2);
+  font-size: 2.2rem;
+  color: var(--blue);
+}
+
+.skills__item:nth-child(odd) .skill-card__icon {
+  color: var(--red);
+}
+
+.skill-card__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.skill-card__desc {
+  margin-top: 0.25rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* ---------- 9. Projects (Grid) ---------- */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.filter__btn {
+  padding: 0.35rem 1rem;
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--blue);
+  transition: transform var(--transition), background-color var(--transition),
+    color var(--transition);
+}
+
+.filter__btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--disc);
+}
+
+.filter__btn.active {
+  background-color: var(--blue);
+  color: var(--on-blue);
+}
+
+/* 로딩 / 에러 / 빈 상태 */
+.state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.state p {
+  color: var(--muted);
+}
+
+.state--error p {
+  color: var(--red-text);
+  font-weight: 500;
+}
+
+/* 상태별 일러스트 */
+.state--empty::before,
+.state--error::before {
+  width: 150px;
+  aspect-ratio: 2 / 3;
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
+}
+
+.state--empty::before {
+  background-image: url("../images/state-empty.jpg");
+}
+
+.state--error::before {
+  background-image: url("../images/state-error.jpg");
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--line);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+/* 카드 그리드: auto-fit + minmax */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-3);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.project-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.project-card__desc {
+  flex: 1;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-card__meta li {
+  padding: 0.1rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.project-card__link {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+  font-weight: 700;
+  color: var(--blue);
+  transition: color var(--transition);
+}
+
+.project-card__link::after {
+  display: inline-block;
+  margin-left: 0.35rem;
+  content: "→";
+  transition: transform var(--transition);
+}
+
+.project-card__link:hover {
+  color: var(--red-text);
+}
+
+.project-card__link:hover::after {
+  transform: translateX(4px);
+}
+
+/* ---------- 10. Contact (Form) ---------- */
+.contact .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 일러스트는 데스크톱에서만 표시 */
+.contact .container::after {
+  display: none;
+  content: "";
+}
+
+.contact__form {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 640px;
+  padding: var(--space-3);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.form__group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form__group label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.form__group input,
+.form__group textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--paper);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form__group textarea {
+  resize: vertical;
+}
+
+.form__group input::placeholder,
+.form__group textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.form__group input:focus,
+.form__group textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--red-soft);
+}
+
+/* 유효성 실패 (main.js가 aria-invalid 설정) */
+.form__group input[aria-invalid="true"],
+.form__group textarea[aria-invalid="true"] {
+  border-color: var(--red-text);
+}
+
+.form__error {
+  min-height: 1.3em;
+  font-size: var(--fs-sm);
+  color: var(--red-text);
+}
+
+.form__feedback {
+  min-height: 1.5em;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.form__feedback.is-error {
+  color: var(--red-text);
+}
+
+/* ---------- 11. Footer ---------- */
+.footer {
+  padding-block: var(--space-3);
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.footer__copy {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer__avatar {
+  width: 35px;
+  height: 35px;
+  padding: 2px;
+  border-radius: 50%;
+  background-color: #f4f1ea;
+  object-fit: contain;
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.footer__social a {
+  transition: color var(--transition);
+}
+
+.footer__social a:hover {
+  color: var(--red);
+}
+
+/* ---------- 12. 스크롤 탑 버튼 ---------- */
+.scroll-top {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 90;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  background-color: var(--blue);
+  color: var(--on-blue);
+  box-shadow: 3px 3px 0 var(--red);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.scroll-top:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--red);
+}
+
+/* ---------- 13. 스크롤 애니메이션 (.show는 main.js가 추가) ---------- */
+.js-enabled .fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js-enabled .fade-in.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 14. 키프레임 ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   태블릿 (768px 이상)
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root {
+    --fs-xl: 2.6rem;
+    --fs-hero: clamp(2.8rem, 5vw, 3.8rem);
+  }
+
+  /* 메뉴 항상 표시, 햄버거 숨김 */
+  .hamburger {
+    display: none;
+  }
+
+  .nav__menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-3);
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .nav__actions {
+    margin-left: var(--space-3);
+  }
+
+  /* Hero: 텍스트 왼쪽 / 일러스트 오른쪽 */
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: var(--space-4);
+  }
+
+  .hero__inner > * {
+    grid-column: 1;
+  }
+
+  .hero__greeting { grid-row: 2; }
+  .hero__title { grid-row: 3; }
+  .hero__typing { grid-row: 4; }
+  .hero__cta { grid-row: 5; }
+
+  .hero__inner::after {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .hero__typing {
+    min-height: 2em;
+  }
+
+  .about__content {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .skills__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   데스크톱 (1024px 이상)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .skills__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Contact: 폼 왼쪽 / 일러스트 오른쪽 */
+  .contact .container {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.42fr);
+    column-gap: var(--space-1);
+  }
+
+  .contact .section__title {
+    grid-column: 1 / -1;
+  }
+
+  .contact .container::after {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    aspect-ratio: 2 / 3;
+    background: url("../images/contact.png") center bottom / contain no-repeat;
+  }
+
+  [data-theme="dark"] .contact .container::after {
+    background-image: url("../images/contact.png"),
+      radial-gradient(circle at 50% 62%, var(--disc) 0 42%, transparent 42.5%);
+    background-position: center bottom, center;
+    background-size: contain, 100% 100%;
+  }
+}
+
+/* 모션 최소화 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
