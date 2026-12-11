@@ -298,7 +298,7 @@ const createProjectCard = (repository) => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="${escapeAttribute(name)} GitHub 저장소 새 창에서 보기"
-      >GitHub 보기 ↗</a>
+      >GitHub 보기</a>
     </article>
   `;
 };
