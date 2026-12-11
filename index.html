@@ -15,6 +15,9 @@
   <!-- 외부 스타일시트 -->
   <link rel="stylesheet" href="css/style.css">
 
+  <!-- 첫 화면(Hero)에 보이는 CSS 배경 이미지는 미리 로드 -->
+  <link rel="preload" href="images/hero.png" as="image">
+
   <!-- defer 속성으로 JavaScript 연결 -->
   <script src="js/main.js" defer></script>
 </head>
@@ -72,7 +75,7 @@
         <h2 class="section__title" id="about-title">About Me</h2>
         <div class="about__content">
           <figure class="about__figure">
-            <img src="images/about.png" alt="About Me 이미지" class="about__image">
+            <img src="images/about.png" alt="soyoung의 자기소개 일러스트" class="about__image" loading="lazy" decoding="async">
           </figure>
           <article class="about__text">
             <h3 class="about__subtitle">기술을 직접 실습하며 성장하는 개발 학습자</h3>
@@ -162,6 +165,11 @@
           </article>
           -->
         </div>
+
+        <!-- 더 보기 (카드가 많을 때 6개씩 추가 표시, JS가 hidden 속성 제어) -->
+        <div class="projects__more" id="projects-more" hidden>
+          <button type="button" class="btn btn--outline" id="load-more-btn">더 보기</button>
+        </div>
       </div>
     </section>
 
@@ -175,19 +183,19 @@
 
           <div class="form__group">
             <label for="name">이름</label>
-            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" autocomplete="name" required>
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" autocomplete="name" aria-describedby="name-error" required>
             <p class="form__error" id="name-error" role="alert"></p>
           </div>
 
           <div class="form__group">
             <label for="email">이메일</label>
-            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email" required>
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email" aria-describedby="email-error" required>
             <p class="form__error" id="email-error" role="alert"></p>
           </div>
 
           <div class="form__group">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 입력하세요" required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="문의 내용을 입력하세요" aria-describedby="message-error" required></textarea>
             <p class="form__error" id="message-error" role="alert"></p>
           </div>
 
@@ -204,7 +212,7 @@
   <!-- ========== Footer ========== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__copy">&copy; 2026. <img src="images/profile.png" alt="soyoung 프로필 아이콘" class="footer__avatar" width="28" height="28"> soyoung. All rights reserved.</p>
+      <p class="footer__copy">&copy; 2026. <img src="images/profile.png" alt="soyoung 프로필 아이콘" class="footer__avatar" width="28" height="28" loading="lazy" decoding="async"> soyoung. All rights reserved.</p>
       <ul class="footer__social">
         <li>
           <a href="https://github.com/sosohappy79" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필">
@@ -219,6 +227,9 @@
       </ul>
     </div>
   </footer>
+
+  <!-- 테마 전환 안내 토스트 -->
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
   <!-- 스크롤 탑 버튼 -->
   <button type="button" class="scroll-top" id="scroll-top" aria-label="페이지 맨 위로 이동" hidden>
