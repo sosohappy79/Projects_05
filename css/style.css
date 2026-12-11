@@ -4,6 +4,16 @@
    - 폰트: Noto Sans KR(본문) + Space Grotesk(제목) + IBM Plex Mono(라벨)
    - 모바일 퍼스트 / 브레이크포인트 768px(태블릿), 1024px(데스크톱)
    - 외부 라이브러리 없음, 인라인 스타일 없음
+
+   목차
+   1. CSS 변수 / 2. 리셋·기본 / 3. 공통 섹션 / 4. 버튼 / 5. Header·Nav
+   6. Hero / 7. About / 8. Skills / 9. Projects / 10. Contact / 11. Footer
+   12. 스크롤 탑 버튼 / 13. 스크롤 애니메이션 / 14. 키프레임 / 15. 토스트
+   그 외: 태블릿(768px) · 데스크톱(1024px) 미디어 쿼리, 모션 최소화
+
+   레이아웃 선택 기준
+   - Flexbox: 한 방향(1차원) 정렬 → 내비게이션, 버튼 묶음, 필터, 푸터
+   - Grid   : 행·열(2차원) 배치 → Hero, About, Skills, Projects 카드, 폼
    ========================================================================== */
 
 /* 웹 폰트 (Google Fonts 허용) */
@@ -113,7 +123,7 @@ main {
 img {
   display: block;
   max-width: 100%;
-  height: auto;
+  height: auto; /* width/height 속성이 있어도 비율 유지 */
 }
 
 a {
@@ -150,6 +160,17 @@ button {
 .container {
   width: min(calc(100% - 2rem), var(--container));
   margin-inline: auto;
+}
+
+/* 테마 전환 시 주요 면(surface)의 색이 부드럽게 바뀌도록 transition 적용 */
+.section,
+.header,
+.nav__menu,
+.footer,
+.form__group input,
+.form__group textarea {
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition);
 }
 
 /* ---------- 3. 공통 섹션 (에디토리얼 번호 라벨) ---------- */
@@ -250,6 +271,7 @@ button {
   backdrop-filter: blur(10px);
 }
 
+/* Flexbox 선택 이유: 로고 · 메뉴 · 버튼을 한 줄(1차원)에 나열하고 양끝 정렬 */
 .nav {
   display: flex;
   align-items: center;
@@ -308,6 +330,7 @@ button {
   text-decoration-color: var(--red);
 }
 
+/* Flexbox: 테마 버튼과 햄버거 버튼을 가로로 나란히 배치 */
 .nav__actions {
   display: flex;
   align-items: center;
@@ -373,6 +396,7 @@ button {
   padding-top: var(--header-height);
 }
 
+/* Grid 선택 이유: 태블릿 이상에서 텍스트(왼쪽)와 일러스트(오른쪽)를 열·행으로 배치 */
 .hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -435,6 +459,7 @@ button {
   animation: cursor-blink 1s steps(1) infinite;
 }
 
+/* Flexbox: 버튼 두 개를 한 줄로 나열하고 좁은 화면에서는 줄바꿈 */
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
@@ -443,6 +468,7 @@ button {
 }
 
 /* ---------- 7. About ---------- */
+/* Grid 선택 이유: 이미지 열(300px 고정)과 텍스트 열(나머지)을 구분해 배치 */
 .about__content {
   display: grid;
   gap: var(--space-4);
@@ -451,7 +477,7 @@ button {
 
 .about__image {
   width: min(300px, 75vw);
-  aspect-ratio: 0 / 3;
+  height: auto; /* 이미지 원본 비율 유지 (잘못된 aspect-ratio 제거) */
   object-fit: contain;
 }
 
@@ -482,6 +508,7 @@ button {
 }
 
 /* ---------- 8. Skills ---------- */
+/* Grid 선택 이유: 카드가 모바일 1열 → 태블릿 2열 → 데스크톱 4열로 균등 분할 */
 .skills__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -527,6 +554,7 @@ button {
 }
 
 /* ---------- 9. Projects (Grid) ---------- */
+/* Flexbox: 언어 필터 버튼을 한 줄로 나열, 넘치면 줄바꿈 */
 .filter {
   display: flex;
   flex-wrap: wrap;
@@ -606,13 +634,15 @@ button {
   animation: spin 0.9s linear infinite;
 }
 
-/* 카드 그리드: auto-fit + minmax */
+/* Grid 선택 이유: 카드를 행·열로 배치하고, auto-fit + minmax로
+   미디어 쿼리 없이도 화면 너비에 맞게 열 수가 자동 조정됨 */
 .projects__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: var(--space-3);
 }
 
+/* Flexbox: 카드 내부를 세로로 쌓고, 설명(flex: 1)이 남는 높이를 채워 링크를 아래로 정렬 */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -682,6 +712,13 @@ button {
   transform: translateX(4px);
 }
 
+/* 더 보기 버튼 영역 (JS가 hidden 속성으로 표시/숨김) */
+.projects__more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
 /* ---------- 10. Contact (Form) ---------- */
 .contact .container {
   display: grid;
@@ -694,6 +731,7 @@ button {
   content: "";
 }
 
+/* Grid: 라벨·입력·에러 메시지 묶음을 세로로 일정한 간격(gap)으로 배치 */
 .contact__form {
   display: grid;
   gap: var(--space-2);
@@ -772,6 +810,7 @@ button {
   color: var(--footer-text);
 }
 
+/* Flexbox: 모바일은 세로, 태블릿 이상은 가로(양끝 정렬)로 전환 */
 .footer__inner {
   display: flex;
   flex-direction: column;
@@ -851,6 +890,29 @@ button {
 
 @keyframes cursor-blink {
   50% { opacity: 0; }
+}
+
+/* ---------- 15. 토스트 (테마 전환 안내) ---------- */
+.toast {
+  position: fixed;
+  bottom: var(--space-3);
+  left: 50%;
+  z-index: 95;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* ==========================================================================
